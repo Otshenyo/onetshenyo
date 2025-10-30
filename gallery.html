@@ -1,0 +1,380 @@
+
+<header class="navbar">
+  <!-- Top Row: Search bar -->
+  <div class="top-row">
+    <div class="search-box">
+      <input type="text" placeholder="Search..." />
+      <button><i class="fa fa-search"></i></button>
+    </div>
+  </div>
+
+  <!-- Bottom Row: Logo and Navigation -->
+  <div class="bottom-row">
+    <div class="logo">
+      <img src="105036467_1000336750369741_4040204262881586150_n.jpeg" alt="Upper Standards Logo" />
+    </div>
+
+    <nav class="nav-links">
+      <a href="index.html">HOME</a>
+      <a href="about us.html">ABOUT US</a>
+      <a href="services.html">SERVICES</a>
+      <a href="gallery.html" class="active">GALLERY</a>
+      <a href="contact us.html">CONTACT US</a>
+    </nav>
+  </div>
+</header>
+<link rel="stylesheet" type="text/css" href="gallery.css">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Gallery with Slideshow</title>
+<!-- Your custom styles -->
+<style>
+  /* Section Styles with semi-transparent background overlay */
+  .gallery-section {
+    position: relative;
+    padding: 80px 8%;
+    background: linear-gradient(180deg, rgba(247, 239, 229, 0.8) 0%, rgba(253, 246, 249, 0.8) 100%);
+    text-align: center;
+  }
+
+  /* Optional: add an overlay for extra transparency effect */
+  .background-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255,255,255,0.2);
+    pointer-events: none; /* allow clicks through overlay */
+    z-index: 0;
+  }
+
+  /* Content container to stay above overlay */
+  .content-container {
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Heading styles */
+  .gallery-section h2 {
+    font-family: "Playfair Display", serif;
+    font-size: 40px;
+    color: #fc0398;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 15px;
+  }
+
+  .gallery-section p {
+    max-width: 700px;
+    margin: 0 auto 50px;
+    font-size: 16px;
+    line-height: 1.8;
+    color: #555;
+  }
+
+  /* Grid Layout */
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 30px;
+  }
+
+  /* Gallery Item Style */
+  .gallery-item {
+    position: relative;
+    overflow: hidden;
+    border-radius: 16px;
+    box-shadow: 0 6px 25px rgba(0, 0, 0, 0.1);
+    transition: all 0.35s ease;
+    cursor: pointer;
+  }
+
+  /* Hidden images: hide with display none, opacity 0 for fade effect */
+  .hidden {
+    display: none;
+    opacity: 0;
+  }
+
+  /* Show class for fade-in effect */
+  .show {
+    display: block;
+    opacity: 1;
+    animation: fadeInUp 0.6s ease forwards;
+  }
+
+  /* Image styles */
+  .gallery-item img {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+    border-radius: 16px;
+  }
+
+  /* Hover effect on images */
+  .gallery-item:hover img {
+    transform: scale(1.1);
+  }
+
+  /* Gradient overlay on hover */
+  .gallery-item::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to top, rgba(252, 3, 152, 0.25), rgba(0, 0, 0, 0.05));
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    border-radius: 16px;
+  }
+
+  .gallery-item:hover::after {
+    opacity: 1;
+  }
+
+  /* FadeInUp animation */
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* See More Button Styles */
+  .see-more-container {
+    margin-top: 40px;
+  }
+
+  #see-more-btn {
+    background: #fc0398;
+    color: #fff;
+    border: none;
+    border-radius: 25px;
+    padding: 12px 28px;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(252, 3, 152, 0.3);
+    transition: all 0.3s ease;
+  }
+
+  #see-more-btn:hover {
+    background: #d8027c;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 14px rgba(252, 3, 152, 0.4);
+  }
+
+  /* Slideshow styles */
+.slideshow-container {
+  position: relative; /* to position slides absolutely inside if needed */
+  max-width: 70%;
+  margin: 20px auto; /* center horizontally */
+  border-radius: 16px;
+  overflow: hidden;
+  text-align: center; /* for inline/flex children if needed */
+}
+
+.slide {
+  display: none;
+  width: 70%; /* make slides take full width of container */
+  max-height: 400px; /* optional: limit height for consistency */
+  margin: 0 auto;
+  border-radius: 16px;
+  /* Optional: add transition for smoothness */
+  transition: opacity 1s ease;
+}
+
+.slide.active {
+  display: block;
+  animation: fadeIn 1s ease;
+}
+
+/* Optional: fadeIn animation */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+</style>
+</head>
+<body>
+
+<!-- GALLERY SECTION -->
+<section class="gallery-section">
+  <div class="background-overlay"></div> <!-- semi-transparent background overlay -->
+  <div class="content-container">
+    <h2>Our Gallery</h2>
+    <p>Take a glimpse into our relaxing beauty studio and the transformations we create every day.</p>
+
+    <!-- Slideshow -->
+    <div class="slideshow-container" id="slideshow">
+      <img src="beautiful-women-doing-self-care-treatment-home.jpg" class="slide active" alt="Facial Treatment" />
+      <img src="spa-salon-therapy-treatment.jpg" class="slide" alt="Spa Treatment" />
+      <img src="beautiful-woman-getting-her-hair-done-beauty-salon.jpg" class="slide" alt="Hair Styling" />
+      <img src="pedicure.png" class="slide" alt="Pedicure" />
+      <!-- Add more images here if you'd like -->
+    </div>
+
+    <div class="gallery-grid">
+      <!-- Visible Images -->
+      <div class="gallery-item">
+        <img src="beautiful-women-doing-self-care-treatment-home.jpg" alt="Facial Treatment" />
+      </div>
+      <div class="gallery-item">
+        <img src="spa-salon-therapy-treatment.jpg" alt="Spa Treatment" />
+      </div>
+      <div class="gallery-item">
+        <img src="beautiful-woman-getting-her-hair-done-beauty-salon.jpg" alt="Hair Styling" />
+      </div>
+      <div class="gallery-item">
+        <img src="pedicure.png" alt="Pedicure" />
+      </div>
+      <div class="gallery-item">
+        <img src="vecteezy_a-vibrant-display-of-various-lipstick-shades-arranged-neatly_51975438.jpeg" alt="Facial Treatment" />
+      </div>
+      <div class="gallery-item">
+        <img src="vecteezy_ai-generated-a-woman-receiving-a-relaxing-facial-treatment_40247087 (1).jpg" alt="Spa Treatment" />
+      </div>
+      <div class="gallery-item">
+        <img src="vecteezy_close-up-of-a-makeup-brush-applying-color-to-an-eyeshadow_54415793 (1).jpeg" alt="Hair Styling" />
+      </div>
+      <div class="gallery-item">
+        <img src="vecteezy_closeup-portrait-of-a-beautiful-young-black-woman-with-short_69408885.jpg" alt="Pedicure" />
+      </div>
+      <div class="gallery-item">
+        <img src="vecteezy_colorful-makeup-palette-with-various-shades-arranged-in-a_53789064.jpeg" alt="Facial Treatment" />
+      </div>
+      <div class="gallery-item">
+        <img src="vecteezy_young-woman-with-curly-hair-and-colorful-necklace-poses-in_54418680.jpeg" alt="Spa Treatment" />
+      </div>
+      <div class="gallery-item">
+        <img src="massages.png" alt="Hair Styling" />
+      </div>
+      <div class="gallery-item">
+        <img src="vecteezy_makeup-brush-background-illustration_23636016.jpg" alt="Pedicure" />
+      </div>
+
+      <!-- Hidden images initially hidden -->
+      <div class="gallery-item hidden">
+        <img src="Lash extension.png" alt="Facial Mask" />
+      </div>
+      <div class="gallery-item hidden">
+        <img src="vecteezy_a-woman-getting-a-facial-massage-in-a-spa_69689143.jpeg" alt="Aromatherapy Spa" />
+      </div>
+      <div class="gallery-item hidden">
+        <img src="vecteezy_a-black-woman-with-big-earrings-and-a-black-top_70028694.jpeg" alt="Hair Dressing" />
+      </div>
+      <div class="gallery-item hidden">
+        <img src="vecteezy_ai-generated-relaxation-and-pampering-in-a-luxurious-health_36212913.jpg" alt="Equipment" />
+      </div>
+    </div>
+
+    <!-- See More Button -->
+    <div class="see-more-container">
+      
+    </div>
+  </div>
+</section>
+
+<!-- JavaScript for slideshow and reveal -->
+<script>
+  // Reveal all hidden images on page load
+  document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('.hidden').forEach(item => {
+      item.classList.remove('hidden');
+      item.classList.add('show');
+    });
+  });
+
+  // Toggle slideshow images
+  let slideIndex = 0;
+  const slides = document.querySelectorAll('.slide');
+
+  function showNextSlide() {
+    slides.forEach((slide, index) => {
+      slide.classList.remove('active');
+      if (index === slideIndex) {
+        slide.classList.add('active');
+      }
+    });
+    slideIndex = (slideIndex + 1) % slides.length;
+  }
+
+  // Auto-slide every 3 seconds
+  setInterval(showNextSlide, 3000);
+
+  // Show all hidden images when button clicked
+  document.getElementById('see-more-btn').addEventListener('click', () => {
+    document.querySelectorAll('.hidden').forEach(item => {
+      item.classList.remove('hidden');
+      item.classList.add('show');
+    });
+  });
+</script>
+
+</body>
+</html>
+
+</section>
+
+
+
+
+<footer class="footer">
+  <div class="footer-top">
+    <div class="footer-item">
+      <img src="green-circle-phone-20546.png" alt="Phone" />
+      <p>(+267 74 338 158)</p>
+    </div>
+    <div class="footer-item">
+      <img src="vecteezy_whatsapp-business-icon-ios-whatsapp-business-social-media_13901770 2.jpg" alt="WhatsApp" />
+      <p>(+267 72 954 589)</p>
+    </div>
+    <div class="footer-item">
+      <img src="vecteezy_round-facebook-logo-isolated-on-white-background_34853812.jpg" alt="Facebook" />
+      <p>UpperStandardsBeautyMatters</p>
+    </div>
+    <div class="footer-item">
+      <img src="vecteezy_address-icon-vector_8015118.jpg" alt="Location" />
+      <p>Block 3, Tswana Spar Complex, Shop No.5</p>
+    </div>
+  </div>
+
+  <hr class="divider" />
+
+  <div class="footer-bottom">
+    <div class="footer-item">
+      
+      <p>Terms and Conditions</p>
+    </div>
+    <div class="footer-item">
+  
+      <p>Email Us</p>
+    </div>
+    <div class="footer-item">
+       
+      <p>Testimonials</p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
+
+
+

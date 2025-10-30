@@ -1,0 +1,106 @@
+<header class="navbar">
+  <!-- Top Row: Search bar -->
+  <div class="top-row">
+    <div class="search-box">
+      <input type="text" placeholder="Search..." />
+      <button><i class="fa fa-search"></i></button>
+    </div>
+  </div>
+
+  <!-- Bottom Row: Logo and Navigation -->
+  <div class="bottom-row">
+    <div class="logo">
+      <img src="105036467_1000336750369741_4040204262881586150_n.jpeg" alt="Upper Standards Logo" />
+    </div>
+
+    <nav class="nav-links">
+      <a href="index.html">HOME</a>
+      <a href="about us.html">ABOUT US</a>
+      <a href="services.html">SERVICES</a>
+      <a href="gallery.html">GALLERY</a>
+      <a href="contact us.html" class="active">CONTACT US</a>
+    </nav>
+  </div>
+</header>
+<link rel="stylesheet" type="text/css" href="contact us.css">
+
+
+<section class="contact-section">
+  <div class="contact-container">
+    <!-- Contact Info -->
+    <div class="contact-text">
+      <h2>Contact Us</h2>
+      <p>We’d love to hear from you! Whether you have a question, want to book a treatment, or just want to say hello — feel free to reach out.</p>
+      <p><strong>Phone:</strong> +267 74 338 158</p>
+      <p><strong>Email:</strong> info@upperstandardsbeauty.com</p>
+      <p><strong>Location:</strong> Block 3, Tswana Spar Complex, Shop No.5</p>
+    </div>
+
+    <!-- Contact Form -->
+    <div class="contact-form-container">
+      <form class="contact-form" onsubmit="return showSuccess(event)">
+        <input type="text" placeholder="Your Name" required />
+        <input type="email" placeholder="Your Email" required />
+        <input type="tel" placeholder="Phone Number" required />
+        <textarea placeholder="Your Message..." rows="5" required></textarea>
+        <button type="submit" class="submit-btn">Send Message</button>
+        <p id="form-success">
+          <i class="fa fa-check-circle"></i> Message sent successfully!
+        </p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-top">
+    <div class="footer-item">
+      <img src="green-circle-phone-20546.png" alt="Phone" />
+      <p>(+267 74 338 158)</p>
+    </div>
+    <div class="footer-item">
+      <img src="vecteezy_whatsapp-business-icon-ios-whatsapp-business-social-media_13901770 2.jpg" alt="WhatsApp" />
+      <p>(+267 72 954 589)</p>
+    </div>
+    <div class="footer-item">
+      <img src="vecteezy_round-facebook-logo-isolated-on-white-background_34853812.jpg" alt="Facebook" />
+      <p>UpperStandardsBeautyMatters</p>
+    </div>
+    <div class="footer-item">
+      <img src="vecteezy_address-icon-vector_8015118.jpg" alt="Location" />
+      <p>Block 3, Tswana Spar Complex, Shop No.5</p>
+    </div>
+  </div>
+
+  <hr class="divider" />
+
+  <div class="footer-bottom">
+    <div class="footer-item">
+      
+      <p>Terms and Conditions</p>
+    </div>
+    <div class="footer-item">
+  
+      <p>Email Us</p>
+    </div>
+    <div class="footer-item">
+       
+      <p>Testimonials</p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
+
+<!-- SUCCESS SCRIPT -->
+<script>
+  function showSuccess(event) {
+    event.preventDefault();
+    document.getElementById('form-success').style.display = 'block';
+    return false;
+  }
+</script>
+
+</body>
+</html>
